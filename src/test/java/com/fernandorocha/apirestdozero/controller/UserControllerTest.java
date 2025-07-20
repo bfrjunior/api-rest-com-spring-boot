@@ -12,6 +12,7 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
 import com.fernandorocha.apirestdozero.controller.dto.CreateUserRequestDTO;
 import com.fernandorocha.apirestdozero.service.UserService;
@@ -27,6 +28,7 @@ public class UserControllerTest {
 
     @BeforeAll
     void setUp() {
+        MockitoAnnotations.openMocks(this);
         this.userController = new UserController(this.userService);
     }
 
