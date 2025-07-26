@@ -12,6 +12,7 @@ import com.fernandorocha.apirestdozero.service.UserService;
 import com.fernandorocha.apirestdozero.service.dto.CreateUserCommand;
 import com.fernandorocha.apirestdozero.service.dto.UserDTO;
 import com.fernandorocha.apirestdozero.service.exceptions.EmailAlreadyExistException;
+import com.fernandorocha.apirestdozero.service.exceptions.UserNotFoundException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -47,6 +48,16 @@ public class UserServiceImpl implements UserService {
 
     public void updateUser(UUID id, String password) {
 
+    }
+
+    public UserDTO getUserByID(UUID userID) {
+        var user = this.userRepository.findById(userID)
+                .orElseThrow(() -> new UserNotFoundException());
+
+        return new UserDTO(
+                user.getId(),
+                user.getName(),
+                user.getEmail(), null, null);
     }
 
 }

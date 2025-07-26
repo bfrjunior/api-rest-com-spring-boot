@@ -4,10 +4,12 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.mockito.ArgumentCaptor;
@@ -17,6 +19,7 @@ import org.mockito.MockitoAnnotations;
 import com.fernandorocha.apirestdozero.controller.dto.CreateUserRequestDTO;
 import com.fernandorocha.apirestdozero.service.UserService;
 import com.fernandorocha.apirestdozero.service.dto.CreateUserCommand;
+import com.fernandorocha.apirestdozero.service.dto.UserDTO;
 
 @TestInstance(Lifecycle.PER_CLASS)
 public class UserControllerTest {
@@ -63,5 +66,35 @@ public class UserControllerTest {
         assertEquals(command.email(), request.email());
         assertEquals(command.name(), request.name());
         assertEquals(command.password(), request.password());
+    }
+
+    @Test
+    void itShouldReturnUserByID() {
+        // given
+        var uuid = UUID.randomUUID();
+
+        var userDTO = new UserDTO(
+                uuid,
+                "John Doe",
+                "john.doe@gmail.com",
+                LocalDateTime.now(),
+                LocalDateTime.now());
+
+        when(this.userService.getUserByID(uuid))
+                .thenReturn(userDTO);
+
+        // when
+        var response = this.userController.getUserByID(uuid);
+        var body = response.getBody();
+
+        // then
+        assertEquals(body.id(), userDTO.id());
+        assertEquals(body.name(), userDTO.name());
+        assertEquals(body.email(), userDTO.email());
+        assertEquals(body.createdAt(), userDTO.createdAt().toString());
+        assertEquals(body.updatedAt(), userDTO.updatedAt().toString());
+
+        verify(this.userService, times(1))
+                .getUserByID(uuid);
     }
 }
