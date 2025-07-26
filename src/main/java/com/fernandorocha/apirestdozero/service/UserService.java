@@ -1,5 +1,6 @@
 package com.fernandorocha.apirestdozero.service;
 
+import java.util.Optional;
 import java.util.UUID;
 
 import com.fernandorocha.apirestdozero.service.dto.CreateUserCommand;
@@ -13,5 +14,7 @@ public interface UserService {
 
     void deleteUserByID(UUID id);
 
-    void updateUser(UUID id, String password);
+    void updateUserByID(UUID userID, String name, String email, Optional<String> publicKey);
+
+    void updateUser(UUID id, Object password);
 }

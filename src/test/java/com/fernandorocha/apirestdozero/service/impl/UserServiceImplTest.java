@@ -5,8 +5,10 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
@@ -19,6 +21,7 @@ import com.fernandorocha.apirestdozero.domain.User;
 import com.fernandorocha.apirestdozero.repository.UserRepository;
 import com.fernandorocha.apirestdozero.service.dto.CreateUserCommand;
 import com.fernandorocha.apirestdozero.service.exceptions.EmailAlreadyExistException;
+import com.fernandorocha.apirestdozero.service.exceptions.UserNotFoundException;
 
 @TestInstance(Lifecycle.PER_CLASS)
 public class UserServiceImplTest {
@@ -28,6 +31,7 @@ public class UserServiceImplTest {
         private UserRepository userRepository;
         @Mock
         private PasswordEncoder encoder;
+        private Object userServiceImpl;
 
         @BeforeAll
         void setup() {
@@ -35,7 +39,7 @@ public class UserServiceImplTest {
                 service = new UserServiceImpl(userRepository, encoder);
         }
 
-        @BeforeAll
+        @BeforeEach
         void setUpEach() {
                 reset(this.encoder, this.userRepository);
         }
@@ -99,4 +103,5 @@ public class UserServiceImplTest {
                 verify(this.userRepository, times(0))
                                 .createUser(any());
         }
+
 }

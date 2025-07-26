@@ -46,8 +46,12 @@ public class UserServiceImpl implements UserService {
         this.userRepository.deleteUserByID(id);
     }
 
-    public void updateUser(UUID id, String password) {
-
+    public void updateUserByID(UUID userID, String name, String email, Optional<String> publicKey) {
+        var user = this.userRepository.findById(userID)
+                .orElseThrow(() -> new UserNotFoundException());
+        user.setName(name);
+        user.setEmail(email);
+        this.userRepository.save(user);
     }
 
     public UserDTO getUserByID(UUID userID) {
@@ -57,7 +61,9 @@ public class UserServiceImpl implements UserService {
         return new UserDTO(
                 user.getId(),
                 user.getName(),
-                user.getEmail(), null, null);
+                user.getEmail(),
+                user.getCreatedAt(),
+                user.getUpdatedAt());
     }
 
 }

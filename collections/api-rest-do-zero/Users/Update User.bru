@@ -1,0 +1,17 @@
+meta {
+  name: Update User
+  type: http
+  seq: 5
+}
+
+put {
+  url: http://localhost:8080/users/bb07ec80-5935-410f-b4f9-3f49718c8a6c
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "password": "qualquer coisa"
+  }
+}

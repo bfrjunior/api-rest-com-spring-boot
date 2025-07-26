@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -17,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import com.fernandorocha.apirestdozero.controller.dto.CreateUserRequestDTO;
+import com.fernandorocha.apirestdozero.controller.dto.UpdateUserRequestDTO;
 import com.fernandorocha.apirestdozero.service.UserService;
 import com.fernandorocha.apirestdozero.service.dto.CreateUserCommand;
 import com.fernandorocha.apirestdozero.service.dto.UserDTO;
@@ -24,77 +26,105 @@ import com.fernandorocha.apirestdozero.service.dto.UserDTO;
 @TestInstance(Lifecycle.PER_CLASS)
 public class UserControllerTest {
 
-    private UserController userController;
+        private UserController userController;
 
-    @Mock
-    private UserService userService;
+        @Mock
+        private UserService userService;
 
-    @BeforeAll
-    void setUp() {
-        MockitoAnnotations.openMocks(this);
-        this.userController = new UserController(this.userService);
-    }
+        @BeforeAll
+        void setUp() {
+                MockitoAnnotations.openMocks(this);
+                this.userController = new UserController(this.userService);
+        }
 
-    @BeforeEach
-    void setUpEach() {
-        reset(this.userService);
-    }
+        @BeforeEach
+        void setUpEach() {
+                reset(this.userService);
+        }
 
-    void itShouldCallServiceAndReturnCreatedUserID() {
-        // given
-        var request = new CreateUserRequestDTO(
-                "John Doe",
-                "john.doe@gmail.com",
-                "123456");
+        void itShouldCallServiceAndReturnCreatedUserID() {
+                // given
+                var request = new CreateUserRequestDTO(
+                                "John Doe",
+                                "john.doe@gmail.com",
+                                "123456");
 
-        when(this.userService.createUser(any()))
-                .thenReturn(UUID.randomUUID());
+                when(this.userService.createUser(any()))
+                                .thenReturn(UUID.randomUUID());
 
-        // when
-        var response = this.userController.createUser(request);
-        var body = response.getBody();
+                // when
+                var response = this.userController.createUser(request);
+                var body = response.getBody();
 
-        // then
-        assertNotNull(body.id());
+                // then
+                assertNotNull(body.id());
 
-        var captor = ArgumentCaptor.forClass(CreateUserCommand.class);
+                var captor = ArgumentCaptor.forClass(CreateUserCommand.class);
 
-        verify(this.userService, times(1))
-                .createUser(captor.capture());
+                verify(this.userService, times(1))
+                                .createUser(captor.capture());
 
-        var command = captor.getValue();
-        assertEquals(command.email(), request.email());
-        assertEquals(command.name(), request.name());
-        assertEquals(command.password(), request.password());
-    }
+                var command = captor.getValue();
+                assertEquals(command.email(), request.email());
+                assertEquals(command.name(), request.name());
+                assertEquals(command.password(), request.password());
+        }
 
-    @Test
-    void itShouldReturnUserByID() {
-        // given
-        var uuid = UUID.randomUUID();
+        @Test
+        void itShouldReturnUserByID() {
+                // given
+                var uuid = UUID.randomUUID();
 
-        var userDTO = new UserDTO(
-                uuid,
-                "John Doe",
-                "john.doe@gmail.com",
-                LocalDateTime.now(),
-                LocalDateTime.now());
+                var userDTO = new UserDTO(
+                                uuid,
+                                "John Doe",
+                                "john.doe@gmail.com",
+                                LocalDateTime.now(),
+                                LocalDateTime.now());
 
-        when(this.userService.getUserByID(uuid))
-                .thenReturn(userDTO);
+                when(this.userService.getUserByID(uuid))
+                                .thenReturn(userDTO);
 
-        // when
-        var response = this.userController.getUserByID(uuid);
-        var body = response.getBody();
+                // when
+                var response = this.userController.getUserByID(uuid);
+                var body = response.getBody();
 
-        // then
-        assertEquals(body.id(), userDTO.id());
-        assertEquals(body.name(), userDTO.name());
-        assertEquals(body.email(), userDTO.email());
-        assertEquals(body.createdAt(), userDTO.createdAt().toString());
-        assertEquals(body.updatedAt(), userDTO.updatedAt().toString());
+                // then
+                assertEquals(body.id(), userDTO.id());
+                assertEquals(body.name(), userDTO.name());
+                assertEquals(body.email(), userDTO.email());
+                assertEquals(body.createdAt(), userDTO.createdAt().toString());
+                assertEquals(body.updatedAt(), userDTO.updatedAt().toString());
 
-        verify(this.userService, times(1))
-                .getUserByID(uuid);
-    }
+                verify(this.userService, times(1))
+                                .getUserByID(uuid);
+        }
+
+        @Test
+        void itShouldDeleteUserByID() {
+                // given
+                var uuid = UUID.randomUUID();
+
+                // when
+                this.userController.deleteUserByID(uuid);
+
+                // then
+                verify(this.userService, times(1))
+                                .deleteUserByID(uuid);
+        }
+
+        @Test
+        void itShouldUpdateUserByID() {
+                // given
+                var uuid = UUID.randomUUID();
+                var request = new UpdateUserRequestDTO("John Doe", "john.doe@gmail.com", Optional.empty());
+
+                // when
+                this.userController.updateUserByID(uuid, request);
+
+                // then
+                verify(this.userService, times(1))
+                                .updateUserByID(uuid, request.name(), request.email(), request.publicKey());
+        }
+
 }
