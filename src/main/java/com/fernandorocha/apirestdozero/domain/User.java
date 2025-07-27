@@ -5,12 +5,15 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.UUID;
 
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
 import lombok.Builder;
 import lombok.Data;
 
 @Data
 @Builder
-public class User {
+public class User implements UserDetails {
     @Builder.Default
     private UUID id = UUID.randomUUID();
     private String name;
@@ -29,6 +32,11 @@ public class User {
 
     public String getUsername() {
         return this.email;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return Collections.emptyList();
     }
 
 }

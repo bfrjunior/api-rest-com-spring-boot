@@ -54,6 +54,16 @@ public class UserServiceImpl implements UserService {
         this.userRepository.save(user);
     }
 
+    public void updateUser(UUID id, Object password) {
+        var user = this.userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException());
+        if (password instanceof String) {
+            var passwordEncoded = encoder.encode((String) password);
+            user.setPassword(passwordEncoded);
+        }
+        this.userRepository.save(user);
+    }
+
     public UserDTO getUserByID(UUID userID) {
         var user = this.userRepository.findById(userID)
                 .orElseThrow(() -> new UserNotFoundException());
