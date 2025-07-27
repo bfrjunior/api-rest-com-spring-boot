@@ -16,12 +16,15 @@ import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 import com.fernandorocha.apirestdozero.controller.dto.CreateUserRequestDTO;
 import com.fernandorocha.apirestdozero.controller.dto.UpdateUserRequestDTO;
 import com.fernandorocha.apirestdozero.service.UserService;
 import com.fernandorocha.apirestdozero.service.dto.CreateUserCommand;
 import com.fernandorocha.apirestdozero.service.dto.UserDTO;
+import io.jsonwebtoken.lang.Collections;
 
 @TestInstance(Lifecycle.PER_CLASS)
 public class UserControllerTest {
@@ -125,6 +128,35 @@ public class UserControllerTest {
                 // then
                 verify(this.userService, times(1))
                                 .updateUserByID(uuid, request.name(), request.email(), request.publicKey());
+        }
+
+        @Test
+        void itShouldReturnAuthenticatedUser() {
+                // given
+                var userDTO = new UserDTO(
+                                UUID.randomUUID(),
+                                "John Doe",
+                                "john.doe@gmail.com",
+                                LocalDateTime.now(),
+                                LocalDateTime.now());
+
+                var authToken = new UsernamePasswordAuthenticationToken(
+                                userDTO,
+                                null,
+                                Collections.emptyList());
+
+                SecurityContextHolder.getContext().setAuthentication(authToken);
+
+                // when
+                var response = this.userController.getAuthenticatedUser();
+                var body = response.getBody();
+
+                // then
+                assertEquals(body.id(), userDTO.id());
+                assertEquals(body.name(), userDTO.name());
+                assertEquals(body.email(), userDTO.email());
+                assertEquals(body.createdAt(), userDTO.createdAt().toString());
+                assertEquals(body.updatedAt(), userDTO.updatedAt().toString());
         }
 
 }

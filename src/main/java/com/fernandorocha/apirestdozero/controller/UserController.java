@@ -9,6 +9,7 @@ import com.fernandorocha.apirestdozero.controller.dto.GetUserByIDResponseDTO;
 import com.fernandorocha.apirestdozero.controller.dto.UpdateUserRequestDTO;
 import com.fernandorocha.apirestdozero.service.UserService;
 import com.fernandorocha.apirestdozero.service.dto.CreateUserCommand;
+import com.fernandorocha.apirestdozero.service.dto.UserDTO;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -18,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import java.util.UUID;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -53,6 +55,22 @@ public class UserController {
     @Operation(summary = "Get user by ID")
     public ResponseEntity<GetUserByIDResponseDTO> getUserByID(@PathVariable UUID id) {
         var userDTO = this.userService.getUserByID(id);
+
+        var response = new GetUserByIDResponseDTO(
+                userDTO.id(),
+                userDTO.name(),
+                userDTO.email(),
+                userDTO.createdAt().toString(),
+                userDTO.updatedAt().toString());
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/me")
+    @Operation(summary = "Get authenticated user")
+    public ResponseEntity<GetUserByIDResponseDTO> getAuthenticatedUser() {
+        var userDTO = (UserDTO) SecurityContextHolder.getContext()
+                .getAuthentication().getPrincipal();
 
         var response = new GetUserByIDResponseDTO(
                 userDTO.id(),

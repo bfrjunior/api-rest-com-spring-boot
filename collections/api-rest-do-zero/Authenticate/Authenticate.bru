@@ -5,7 +5,32 @@ meta {
 }
 
 post {
-  url: 
-  body: none
-  auth: none
+  url: http://localhost:8080/auth/login
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token:  @GetMapping("/me")
+    @Operation(summary = "Get authenticated user")
+    public ResponseEntity<GetUserByIDResponseDTO> getAuthenticatedUser() {
+      var userDTO = (UserDTO) SecurityContextHolder.getContext()
+        .getAuthentication().getPrincipal();
+  
+      var response = new GetUserByIDResponseDTO(
+        userDTO.id(),
+        userDTO.name(),
+        userDTO.email(),
+        userDTO.createdAt().toString(),
+        userDTO.updatedAt().toString()
+      );
+  
+      return ResponseEntity.ok(response);
+}
+
+body:json {
+  {
+    "username": "fernando2@gmail.com",
+    "password": "teste"
+  }
 }
