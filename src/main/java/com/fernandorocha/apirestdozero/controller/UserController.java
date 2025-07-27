@@ -10,7 +10,6 @@ import com.fernandorocha.apirestdozero.controller.dto.UpdateUserRequestDTO;
 import com.fernandorocha.apirestdozero.service.UserService;
 import com.fernandorocha.apirestdozero.service.dto.CreateUserCommand;
 
-import io.micrometer.core.ipc.http.HttpSender.Response;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -26,7 +25,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/users")

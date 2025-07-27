@@ -26,10 +26,6 @@ public class User implements UserDetails {
     @Builder.Default
     private LocalDateTime updatedAt = LocalDateTime.now();
 
-    // public Collection<? extends GrantedAuthority> getAuthorities() {
-    // return Collections.emptyList();
-    // }
-
     public String getUsername() {
         return this.email;
     }
