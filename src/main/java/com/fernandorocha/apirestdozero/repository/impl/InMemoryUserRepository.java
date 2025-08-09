@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 import com.fernandorocha.apirestdozero.domain.User;
 import com.fernandorocha.apirestdozero.repository.UserRepository;
 
-@Repository
+//@Repository
 public class InMemoryUserRepository implements UserRepository {
     private final List<User> users = new ArrayList();
 

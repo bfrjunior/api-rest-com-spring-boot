@@ -5,27 +5,9 @@ meta {
 }
 
 put {
-  url: http://localhost:8080/users/327cd3e1-8963-43a5-9685-ff9cc05d1b34
+  url: http://localhost:8080/users/e265ec5e-29cf-4e23-bb5f-3f7d7b0fa1de
   body: json
-  auth: bearer
-}
-
-auth:bearer {
-  token:  @GetMapping("/me")
-    @Operation(summary = "Get authenticated user")
-    public ResponseEntity<GetUserByIDResponseDTO> getAuthenticatedUser() {
-      var userDTO = (UserDTO) SecurityContextHolder.getContext()
-        .getAuthentication().getPrincipal();
-  
-      var response = new GetUserByIDResponseDTO(
-        userDTO.id(),
-        userDTO.name(),
-        userDTO.email(),
-        userDTO.createdAt().toString(),
-        userDTO.updatedAt().toString()
-      );
-  
-      return ResponseEntity.ok(response);
+  auth: none
 }
 
 body:json {
