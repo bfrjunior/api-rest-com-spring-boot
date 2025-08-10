@@ -3,11 +3,13 @@ package com.fernandorocha.apirestdozero.controller;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
 import com.fernandorocha.apirestdozero.controller.dto.AuthenticateUserRequestDTO;
 import com.fernandorocha.apirestdozero.service.AuthenticateService;
@@ -18,6 +20,12 @@ public class AuthenticationControllerTest {
 
     @Mock
     private AuthenticateService service;
+
+    @BeforeAll
+    void setup() {
+        MockitoAnnotations.openMocks(this);
+        authenticationController = new AuthenticationController(service);
+    }
 
     @BeforeEach
     void resetMocks() {
